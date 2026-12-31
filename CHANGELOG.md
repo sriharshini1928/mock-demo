@@ -16,6 +16,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [b3ee7b8] - 2026-12-31 10:56:26 IST
+
+- **Progression**: `f950029` --> `06c5f94` --> `b3ee7b8`
+- **Old Commit Hash**: `f950029`
+- **New Commit Hash**: `b3ee7b8`
+- **Timestamp (IST)**: `2026-12-31 10:56:26 IST`
+- **Commit Message**: `feat(history): add calculation detail bottom sheet with edit and delete`
+
+### Progression Summary
+Added CalculationDetailSheet displaying complete input/output summary and notes.
+Embedded MonthlyBarChart computed dynamically for the selected saved plan.
+Added Delete and Edit in calculator action buttons for quick workflow loops.
+Styled with DraggableScrollableSheet for smooth phone and tablet interaction.
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [f950029] - 2026-12-31 10:56:25 IST
 
 - **Progression**: `e2fb31a` --> `c7935fe` --> `f950029`
