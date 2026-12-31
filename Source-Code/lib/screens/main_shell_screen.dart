@@ -7,6 +7,7 @@ import 'bookings_screen.dart';
 import 'explore_screen.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
+import 'request_detail_screen.dart';
 import 'request_form_screen.dart';
 
 /// Five-tab main navigation shell: Home, Explore, Create, Activity, Profile.
@@ -54,7 +55,20 @@ class _MainShellScreenState extends State<MainShellScreen> {
         notificationProvider: widget.notificationProvider,
         onNavigateTab: _selectTab,
       ),
-      ExploreScreen(requestProvider: widget.requestProvider),
+      ExploreScreen(
+        requestProvider: widget.requestProvider,
+        onOpenRequest: (req) {
+          Navigator.of(context).push<void>(
+            MaterialPageRoute<void>(
+              builder: (_) => RequestDetailScreen(
+                requestId: req.id,
+                authProvider: widget.authProvider,
+                requestProvider: widget.requestProvider,
+              ),
+            ),
+          );
+        },
+      ),
       RequestFormScreen(
         authProvider: widget.authProvider,
         requestProvider: widget.requestProvider,
