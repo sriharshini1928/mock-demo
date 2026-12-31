@@ -36,6 +36,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [08f0e7a] - 2026-12-31 12:43:03 IST
+
+- **Progression**: `e091893` --> `deabb90` --> `08f0e7a`
+- **Old Commit Hash**: `e091893`
+- **New Commit Hash**: `08f0e7a`
+- **Timestamp (IST)**: `2026-12-31 12:43:03 IST`
+- **Commit Message**: `docs(release): update README for Servixa v1.0.0 and APK build`
+
+### Progression Summary
+Rewrote README.md documenting the complete Servixa offline-first Flutter application (com.servixa).
+Listed all implemented modules across Auth, Home, Explore, Create/Edit, Details/Tracking, Activity, and Profile.
+Recorded real verification outputs: flutter analyze (0 issues), flutter test (10/10 passed), debug APK (155.86 MB).
+Documented Windows Smart App Control blocking gen_snapshot.EXE for release AOT builds.
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [e091893] - 2026-12-31 12:40:25 IST
 
 - **Progression**: `231c7ad` --> `09ec76a` --> `e091893`
