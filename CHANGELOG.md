@@ -33,6 +33,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [3f0210c] - 2026-12-31 12:33:02 IST
+
+- **Progression**: `daf3e9a` --> `cfffa33` --> `3f0210c`
+- **Old Commit Hash**: `daf3e9a`
+- **New Commit Hash**: `3f0210c`
+- **Timestamp (IST)**: `2026-12-31 12:33:02 IST`
+- **Commit Message**: `feat(details): add ShareService and RequestDetailScreen core layout`
+
+### Progression Summary
+Added ShareService formatting Servixa request summaries for platform clipboard sharing.
+Implemented RequestDetailScreen with full metadata, attached image chips, and participant list.
+Added Join/Withdraw volunteer actions with duplicate/self-join guards, Follow toggle, privacy-safe contact dialog, and report dialog.
+Wired navigation from ExploreScreen via MainShellScreen; flutter analyze (0 issues), flutter test (10/10 passed).
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [daf3e9a] - 2026-12-31 12:28:33 IST
 
 - **Progression**: `3556f9e` --> `08676d0` --> `daf3e9a`
