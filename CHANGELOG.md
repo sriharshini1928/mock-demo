@@ -15,6 +15,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [f950029] - 2026-12-31 10:56:25 IST
+
+- **Progression**: `e2fb31a` --> `c7935fe` --> `f950029`
+- **Old Commit Hash**: `e2fb31a`
+- **New Commit Hash**: `f950029`
+- **Timestamp (IST)**: `2026-12-31 10:56:25 IST`
+- **Commit Message**: `feat(calculator): build interactive calculator form with validation and presets`
+
+### Progression Summary
+Built CalculatorScreen with metric/imperial segmented toggle and live unit conversion.
+Added validated text fields for plan name, roof area, annual rainfall, daily demand, and notes.
+Added choice chips for roof materials and regional climate presets plus dry-season slider.
+Wired first-flush toggle, live CalculationResultsView preview, and persistent save/update.
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [e2fb31a] - 2026-12-31 10:56:02 IST
 
 - **Progression**: `ba3e346` --> `84a983f` --> `e2fb31a`
