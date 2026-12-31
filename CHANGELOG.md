@@ -20,6 +20,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [fa1ae00] - 2026-12-31 10:57:29 IST
+
+- **Progression**: `4b1bcc5` --> `eacaf16` --> `fa1ae00`
+- **Old Commit Hash**: `4b1bcc5`
+- **New Commit Hash**: `fa1ae00`
+- **Timestamp (IST)**: `2026-12-31 10:57:29 IST`
+- **Commit Message**: `feat(app): wire state controller, routes, navigation shell, and fixes`
+
+### Progression Summary
+Wired RainwaterController across Dashboard, Calculator, History, and Guide tabs.
+Added AppRoutes.openSettings using MaterialApp inner context for safe navigation.
+Replaced deprecated RadioListTile groupValue/onChanged with RadioGroup in SettingsScreen.
+Fixed IconButton.filledTonal call in DashboardScreen; flutter analyze reports 0 issues.
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [4b1bcc5] - 2026-12-31 10:56:48 IST
 
 - **Progression**: `873c2dc` --> `d77672c` --> `4b1bcc5`
