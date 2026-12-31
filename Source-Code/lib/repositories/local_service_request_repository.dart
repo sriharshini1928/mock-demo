@@ -11,6 +11,7 @@ import '../services/local_storage_backend.dart';
 import '../services/local_storage_service.dart';
 import '../services/seed_data_service.dart';
 import '../utils/status_transition.dart';
+import '../utils/validators.dart';
 import 'service_request_repository.dart';
 
 /// Offline-first repository using LocalStorageService's serialized transaction queue
@@ -121,12 +122,35 @@ class LocalServiceRequestRepository implements ServiceRequestRepository {
     });
   }
 
+  String? _validateRequest(ServiceRequest request) {
+    final titleErr = AppValidators.title(request.title);
+    if (titleErr != null) return titleErr;
+    final descErr = AppValidators.description(request.description);
+    if (descErr != null) return descErr;
+    final locErr = AppValidators.location(request.location);
+    if (locErr != null) return locErr;
+    if (request.estimatedBudget < 0) return 'Budget cannot be negative.';
+    if (request.maxParticipants < 1 || request.maxParticipants > 100) {
+      return 'Participants must be between 1 and 100.';
+    }
+    return null;
+  }
+
   @override
   Future<RepoResult<ServiceRequest>> createRequest({
     required ServiceRequest request,
     required AppUser actor,
   }) {
     return _storage.runInTransaction((b) async {
+      final validationError = _validateRequest(request);
+      if (validationError != null) return RepoResult.failure(validationError);
+      if (request.createdByUserId != actor.id) {
+        return const RepoResult.failure('Request creator must match the signed-in user.');
+      }
+      if (request.status != RequestStatus.open) {
+        return const RepoResult.failure('New requests must start in Open status.');
+      }
+
       await _ensureSeededTx(b);
       final rows = await _readListTx(b, requestsKey);
       rows.insert(0, request.toJson());
@@ -171,9 +195,15 @@ class LocalServiceRequestRepository implements ServiceRequestRepository {
       final idx = requests.indexWhere((r) => r.id == request.id);
       if (idx < 0) return const RepoResult.failure('Request not found.');
 
+      final validationError = _validateRequest(request);
+      if (validationError != null) return RepoResult.failure(validationError);
+
       final current = requests[idx];
       if (StatusTransition.isTerminal(current.status)) {
         return RepoResult.failure('Cannot edit a ${current.status.label} request.');
+      }
+      if (current.createdByUserId != actor.id && actor.role != UserRole.moderator) {
+        return const RepoResult.failure('Only the request creator or a moderator can edit.');
       }
 
       final updated = request.copyWith(updatedAt: DateTime.now());
@@ -381,8 +411,9 @@ class LocalServiceRequestRepository implements ServiceRequestRepository {
     return _storage.runInTransaction((b) async {
       await _ensureSeededTx(b);
       final trimmed = message.trim();
-      if (trimmed.isEmpty) {
-        return const RepoResult.failure('Comment cannot be empty.');
+      final commentError = AppValidators.comment(trimmed);
+      if (commentError != null) {
+        return RepoResult.failure(commentError);
       }
 
       final now = DateTime.now();
@@ -423,6 +454,15 @@ class LocalServiceRequestRepository implements ServiceRequestRepository {
   }) {
     return _storage.runInTransaction((b) async {
       await _ensureSeededTx(b);
+      if (targetId.trim().isEmpty) {
+        return const RepoResult.failure('Report target ID is required.');
+      }
+      if (targetType != 'request' && targetType != 'comment' && targetType != 'user') {
+        return const RepoResult.failure('Invalid report target type.');
+      }
+      if (details.trim().length > 500) {
+        return const RepoResult.failure('Report details must be 500 characters or fewer.');
+      }
       final now = DateTime.now();
       final report = ContentReport(
         id: _nextId('rep'),

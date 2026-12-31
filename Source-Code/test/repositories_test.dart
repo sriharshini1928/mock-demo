@@ -110,5 +110,21 @@ void main() {
     expect(noteProvider.unreadCount, greaterThan(initialNotes));
     await noteProvider.markAllAsRead();
     expect(noteProvider.unreadCount, 0);
+
+    // Repository validation rejects empty comments and invalid report targets
+    final badComment = await reqProvider.addComment(
+      requestId: 'req_101',
+      actor: maya,
+      message: '   ',
+    );
+    expect(badComment, isFalse);
+
+    final badReport = await reqProvider.submitReport(
+      targetId: 'req_103',
+      targetType: 'invalid_type',
+      reporter: arjun,
+      reason: ReportReason.spam,
+    );
+    expect(badReport, isFalse);
   });
 }

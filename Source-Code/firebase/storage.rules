@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// Servixa Firebase Storage Security Rules.
+// Restricts uploads to authenticated users, safe image MIME types, and size limits.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAllowedImage() {
+      return request.resource.contentType in [
+        'image/jpeg',
+        'image/png',
+        'image/webp'
+      ];
+    }
+
+    // Request image attachments (max 5 MB, images only).
+    match /requests/{requestId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn()
+        && isAllowedImage()
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024;
+      allow delete: if false;
+    }
+
+    // User profile avatars (owner write only, max 2 MB, images only).
+    match /avatars/{userId}/{fileName} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn()
+        && request.auth.uid == userId
+        && isAllowedImage()
+        && request.resource.size > 0
+        && request.resource.size <= 2 * 1024 * 1024;
+      allow delete: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Default deny-all fallback.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

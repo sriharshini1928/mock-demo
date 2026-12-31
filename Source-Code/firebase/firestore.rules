@@ -1,0 +1,166 @@
+rules_version = '2';
+
+// Servixa Firestore Security Rules (offline-mirrored data model).
+// Enforces authentication, ownership, role-based transitions,
+// no creator self-join, append-only audit logs, and terminal-state locks.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function currentUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isModerator() {
+      return isSignedIn() && currentUserRole() == 'moderator';
+    }
+
+    function isResponder() {
+      return isSignedIn() && (currentUserRole() == 'provider' || currentUserRole() == 'volunteer');
+    }
+
+    function isTerminalStatus(status) {
+      return status in ['resolved', 'completed', 'cancelled'];
+    }
+
+    function validCategory(cat) {
+      return cat in [
+        'plumbing',
+        'electrical',
+        'cleaning',
+        'carpentry',
+        'painting',
+        'applianceRepair',
+        'gardening',
+        'itSupport',
+        'communityHelp'
+      ];
+    }
+
+    function validPriority(priority) {
+      return priority in ['low', 'medium', 'high', 'urgent'];
+    }
+
+    function validTransition(oldData, newData) {
+      let from = oldData.status;
+      let to = newData.status;
+      let creator = request.auth.uid == oldData.createdByUserId;
+      let assignee = oldData.assignedToUserId != null && request.auth.uid == oldData.assignedToUserId;
+
+      return !isTerminalStatus(from) && (
+        from == to ||
+        (from in ['open', 'assigned'] && to == 'inProgress' && (isModerator() || assignee || (isResponder() && !creator))) ||
+        (from == 'inProgress' && to == 'resolved' && (isModerator() || creator || assignee)) ||
+        (from in ['open', 'assigned', 'inProgress'] && to == 'cancelled' && (isModerator() || creator))
+      );
+    }
+
+    // Users collection: authenticated reads, owner writes (role immutable by non-moderators).
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(userId)
+        && request.resource.data.id == userId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.role in ['member', 'volunteer', 'provider'];
+      allow update: if (isOwner(userId) && request.resource.data.role == resource.data.role)
+        || isModerator();
+      allow delete: if false;
+    }
+
+    // Service requests collection.
+    match /requests/{requestId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.createdByUserId == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 4
+        && request.resource.data.title.size() <= 80
+        && request.resource.data.description is string
+        && request.resource.data.description.size() >= 10
+        && request.resource.data.description.size() <= 1000
+        && request.resource.data.location is string
+        && request.resource.data.location.size() >= 3
+        && validCategory(request.resource.data.category)
+        && validPriority(request.resource.data.priority)
+        && request.resource.data.estimatedBudget is number
+        && request.resource.data.estimatedBudget >= 0
+        && request.resource.data.maxParticipants is int
+        && request.resource.data.maxParticipants >= 1
+        && request.resource.data.maxParticipants <= 100;
+
+      allow update: if isSignedIn()
+        && request.resource.data.createdByUserId == resource.data.createdByUserId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && validTransition(resource.data, request.resource.data);
+
+      allow delete: if false;
+    }
+
+    // Participations: no creator self-join, no duplicate IDs (use "{requestId}_{userId}").
+    match /participations/{participationId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && participationId == request.resource.data.requestId + '_' + request.auth.uid
+        && get(/databases/$(database)/documents/requests/$(request.resource.data.requestId)).data.createdByUserId != request.auth.uid
+        && !isTerminalStatus(get(/databases/$(database)/documents/requests/$(request.resource.data.requestId)).data.status);
+      allow update: if isSignedIn()
+        && (resource.data.userId == request.auth.uid || isModerator())
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.requestId == resource.data.requestId;
+      allow delete: if false;
+    }
+
+    // Append-only comments thread.
+    match /comments/{commentId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 1
+        && request.resource.data.message.size() <= 500;
+      allow update, delete: if false;
+    }
+
+    // Append-only status audit history.
+    match /statusHistory/{entryId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.changedByUserId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Notifications: recipient or signed-in owner marks read only.
+    match /notifications/{notificationId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      allow update: if isSignedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead']);
+      allow delete: if false;
+    }
+
+    // Content reports: any signed-in user may submit; moderators review.
+    match /reports/{reportId} {
+      allow read: if isModerator() || (isSignedIn() && resource.data.reporterUserId == request.auth.uid);
+      allow create: if isSignedIn()
+        && request.resource.data.reporterUserId == request.auth.uid
+        && request.resource.data.status == 'submitted';
+      allow update: if isModerator();
+      allow delete: if false;
+    }
+
+    // Default deny-all fallback.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
