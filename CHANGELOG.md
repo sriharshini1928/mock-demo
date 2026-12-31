@@ -13,6 +13,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [ba3e346] - 2026-12-31 10:56:01 IST
+
+- **Progression**: `9719b51` --> `5f29243` --> `ba3e346`
+- **Old Commit Hash**: `9719b51`
+- **New Commit Hash**: `ba3e346`
+- **Timestamp (IST)**: `2026-12-31 10:56:01 IST`
+- **Commit Message**: `feat(dashboard): build live home dashboard with KPIs and quick presets`
+
+### Progression Summary
+Built DashboardScreen with hero banner, Settings shortcut, and live 2x2 KPI grid.
+Displayed saved yield, average plan yield, estimated annual savings, and checklist readiness.
+Added horizontal quick-start presets for Urban Flat, Suburban Home, and Farmhouse.
+Rendered up to three recent calculations with empty-state call to action.
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [9719b51] - 2026-12-31 10:55:36 IST
 
 - **Progression**: `87da4a8` --> `1464bce` --> `9719b51`
