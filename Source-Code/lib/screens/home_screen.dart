@@ -6,7 +6,7 @@ import '../providers/auth_provider.dart';
 import '../providers/notification_provider.dart';
 import '../providers/request_provider.dart';
 import '../theme/app_colors.dart';
-import '../utils/date_formatter.dart';
+import 'notification_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -55,81 +55,18 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _openNotificationsSheet() {
-    final noteProvider = widget.notificationProvider;
-    if (noteProvider == null) return;
+    final auth = widget.authProvider;
+    final req = widget.requestProvider;
+    final note = widget.notificationProvider;
+    if (auth == null || req == null || note == null) return;
 
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) => ListenableBuilder(
-        listenable: noteProvider,
-        builder: (context, _) {
-          final notes = noteProvider.notifications;
-          return SafeArea(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          'Notifications',
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w800,
-                              ),
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: noteProvider.unreadCount > 0 ? noteProvider.markAllAsRead : null,
-                        child: const Text('Mark all read'),
-                      ),
-                    ],
-                  ),
-                ),
-                Flexible(
-                  child: notes.isEmpty
-                      ? const Padding(
-                          padding: EdgeInsets.all(28),
-                          child: Text('No notifications yet.'),
-                        )
-                      : ListView.separated(
-                          shrinkWrap: true,
-                          padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                          itemCount: notes.length,
-                          separatorBuilder: (_, _) => const SizedBox(height: 8),
-                          itemBuilder: (context, index) {
-                            final item = notes[index];
-                            return Card(
-                              child: ListTile(
-                                leading: Icon(
-                                  item.isRead
-                                      ? Icons.notifications_none
-                                      : Icons.notifications_active,
-                                  color: item.isRead ? null : AppColors.primary,
-                                ),
-                                title: Text(
-                                  item.title,
-                                  style: TextStyle(
-                                    fontWeight: item.isRead ? FontWeight.w500 : FontWeight.w700,
-                                  ),
-                                ),
-                                subtitle: Text(item.body),
-                                trailing: Text(
-                                  DateFormatter.formatRelative(item.createdAt),
-                                  style: Theme.of(context).textTheme.labelSmall,
-                                ),
-                                onTap: () => noteProvider.markAsRead(item.id),
-                              ),
-                            );
-                          },
-                        ),
-                ),
-              ],
-            ),
-          );
-        },
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => NotificationScreen(
+          authProvider: auth,
+          requestProvider: req,
+          notificationProvider: note,
+        ),
       ),
     );
   }
