@@ -28,6 +28,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [5ae27cb] - 2026-12-31 11:48:42 IST
+
+- **Progression**: `adcfbfb` --> `5c217b0` --> `5ae27cb`
+- **Old Commit Hash**: `adcfbfb`
+- **New Commit Hash**: `5ae27cb`
+- **Timestamp (IST)**: `2026-12-31 11:48:42 IST`
+- **Commit Message**: `feat(auth): add auth repository, provider, onboarding, and auth screens`
+
+### Progression Summary
+Added AuthRepository interface and LocalAuthRepository with salted SHA-256 hashes and session persistence.
+Added AuthProvider managing onboarding state, login, registration, password reset, and logout.
+Implemented OnboardingScreen, LoginScreen, RegisterScreen, and ForgotPasswordScreen with validation.
+Added auth_test.dart; flutter analyze (0 issues), flutter test (9/9 passed); screenshot not captured (Chrome occluded).
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [adcfbfb] - 2026-12-31 11:41:30 IST
 
 - **Progression**: `38e54d0` --> `7b05385` --> `adcfbfb`
