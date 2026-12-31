@@ -19,6 +19,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [4b1bcc5] - 2026-12-31 10:56:48 IST
+
+- **Progression**: `873c2dc` --> `d77672c` --> `4b1bcc5`
+- **Old Commit Hash**: `873c2dc`
+- **New Commit Hash**: `4b1bcc5`
+- **Timestamp (IST)**: `2026-12-31 10:56:48 IST`
+- **Commit Message**: `feat(settings): add settings screen for theme, units, tariff, and reset`
+
+### Progression Summary
+Built SettingsScreen with Material 3 segmented theme switcher (System, Light, Dark).
+Added default unit system selector supporting metric and imperial workflows.
+Added water tariff, currency symbol, and default first-flush preferences.
+Included confirmed full local data reset and offline app version summary.
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [873c2dc] - 2026-12-31 10:56:46 IST
 
 - **Progression**: `cf58336` --> `ad6572c` --> `873c2dc`
