@@ -27,6 +27,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [adcfbfb] - 2026-12-31 11:41:30 IST
+
+- **Progression**: `38e54d0` --> `7b05385` --> `adcfbfb`
+- **Old Commit Hash**: `38e54d0`
+- **New Commit Hash**: `adcfbfb`
+- **Timestamp (IST)**: `2026-12-31 11:41:30 IST`
+- **Commit Message**: `feat(services): add password hasher, serialized local storage, and seed data`
+
+### Progression Summary
+Added PasswordHasher using salted SHA-256 with Random.secure() and constant-time verify.
+Implemented LocalStorageService with FIFO transaction queue and conditional IO/Web backends.
+Added Android SharedPreferences MethodChannel (com.servixa/storage) in MainActivity.kt.
+Added SeedDataService generating offline demo accounts, requests, comments, history, notifications, and reports.
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [38e54d0] - 2026-12-31 11:36:24 IST
 
 - **Progression**: `16b4bbc` --> `e4a3e0b` --> `38e54d0`
