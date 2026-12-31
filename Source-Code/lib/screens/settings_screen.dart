@@ -127,30 +127,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               const SizedBox(height: 8),
               Card(
-                child: Column(
-                  children: [
-                    RadioListTile<UnitSystem>(
-                      value: UnitSystem.metric,
-                      groupValue: s.unitSystem,
-                      title: Text(UnitSystem.metric.label),
-                      onChanged: (value) {
-                        if (value != null) {
-                          widget.controller.updateSettings(s.copyWith(unitSystem: value));
-                        }
-                      },
-                    ),
-                    const Divider(height: 1),
-                    RadioListTile<UnitSystem>(
-                      value: UnitSystem.imperial,
-                      groupValue: s.unitSystem,
-                      title: Text(UnitSystem.imperial.label),
-                      onChanged: (value) {
-                        if (value != null) {
-                          widget.controller.updateSettings(s.copyWith(unitSystem: value));
-                        }
-                      },
-                    ),
-                  ],
+                child: RadioGroup<UnitSystem>(
+                  groupValue: s.unitSystem,
+                  onChanged: (value) {
+                    if (value != null) {
+                      widget.controller.updateSettings(s.copyWith(unitSystem: value));
+                    }
+                  },
+                  child: Column(
+                    children: [
+                      RadioListTile<UnitSystem>(
+                        value: UnitSystem.metric,
+                        title: Text(UnitSystem.metric.label),
+                      ),
+                      const Divider(height: 1),
+                      RadioListTile<UnitSystem>(
+                        value: UnitSystem.imperial,
+                        title: Text(UnitSystem.imperial.label),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(height: 20),

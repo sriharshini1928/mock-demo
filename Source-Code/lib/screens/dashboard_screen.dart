@@ -59,7 +59,7 @@ class DashboardScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              IconButton.tonal(
+              IconButton.filledTonal(
                 tooltip: 'Settings',
                 onPressed: onOpenSettings,
                 icon: const Icon(Icons.settings_outlined),
