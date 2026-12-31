@@ -34,6 +34,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [231c7ad] - 2026-12-31 12:37:28 IST
+
+- **Progression**: `3f0210c` --> `6c26e96` --> `231c7ad`
+- **Old Commit Hash**: `3f0210c`
+- **New Commit Hash**: `231c7ad`
+- **Timestamp (IST)**: `2026-12-31 12:37:28 IST`
+- **Commit Message**: `feat(details): add status tracking timeline, cancel confirm, and comments thread`
+
+### Progression Summary
+Added Open/In Progress/Resolved/Cancelled badges and role-gated transition actions on RequestDetailScreen.
+Added permanent-cancellation confirmation dialog with optional note and permission explanations.
+Added append-only status history timeline showing author, timestamp, transition arrow, and notes.
+Added validated community comments thread; flutter analyze (0 issues), flutter test (10/10 passed); screenshot not captured (Chrome occluded).
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [3f0210c] - 2026-12-31 12:33:02 IST
 
 - **Progression**: `daf3e9a` --> `cfffa33` --> `3f0210c`
