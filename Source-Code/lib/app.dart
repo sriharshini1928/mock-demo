@@ -2,22 +2,25 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/constants.dart';
 import 'providers/auth_provider.dart';
-import 'screens/bookings_screen.dart';
-import 'screens/home_screen.dart';
+import 'providers/notification_provider.dart';
+import 'providers/request_provider.dart';
 import 'screens/login_screen.dart';
+import 'screens/main_shell_screen.dart';
 import 'screens/onboarding_screen.dart';
-import 'screens/profile_screen.dart';
-import 'screens/services_screen.dart';
 import 'theme/app_theme.dart';
 
 class ServixaApp extends StatefulWidget {
   const ServixaApp({
     super.key,
     this.authProvider,
+    this.requestProvider,
+    this.notificationProvider,
     this.bypassAuthForPreview = false,
   });
 
   final AuthProvider? authProvider;
+  final RequestProvider? requestProvider;
+  final NotificationProvider? notificationProvider;
   final bool bypassAuthForPreview;
 
   @override
@@ -26,14 +29,22 @@ class ServixaApp extends StatefulWidget {
 
 class _ServixaAppState extends State<ServixaApp> {
   late final AuthProvider _authProvider;
+  late final RequestProvider _requestProvider;
+  late final NotificationProvider _notificationProvider;
   late final bool _ownsAuth;
-  int _selectedIndex = 0;
+  late final bool _ownsRequest;
+  late final bool _ownsNote;
 
   @override
   void initState() {
     super.initState();
     _ownsAuth = widget.authProvider == null;
+    _ownsRequest = widget.requestProvider == null;
+    _ownsNote = widget.notificationProvider == null;
     _authProvider = widget.authProvider ?? AuthProvider();
+    _requestProvider = widget.requestProvider ?? RequestProvider();
+    _notificationProvider = widget.notificationProvider ?? NotificationProvider();
+
     if (!widget.bypassAuthForPreview && !_authProvider.isInitialized) {
       _authProvider.initialize();
     }
@@ -41,9 +52,9 @@ class _ServixaAppState extends State<ServixaApp> {
 
   @override
   void dispose() {
-    if (_ownsAuth) {
-      _authProvider.dispose();
-    }
+    if (_ownsAuth) _authProvider.dispose();
+    if (_ownsRequest) _requestProvider.dispose();
+    if (_ownsNote) _notificationProvider.dispose();
     super.dispose();
   }
 
@@ -54,7 +65,11 @@ class _ServixaAppState extends State<ServixaApp> {
       builder: (context, _) {
         Widget home;
         if (widget.bypassAuthForPreview || _authProvider.isAuthenticated) {
-          home = _buildShell();
+          home = MainShellScreen(
+            authProvider: _authProvider,
+            requestProvider: _requestProvider,
+            notificationProvider: _notificationProvider,
+          );
         } else if (!_authProvider.isInitialized) {
           home = const Scaffold(
             body: Center(child: CircularProgressIndicator()),
@@ -66,7 +81,11 @@ class _ServixaAppState extends State<ServixaApp> {
         } else {
           home = LoginScreen(
             authProvider: _authProvider,
-            onAuthenticated: () => setState(() => _selectedIndex = 0),
+            onAuthenticated: () {
+              final uid = _authProvider.currentUser?.id ?? 'u_maya';
+              _requestProvider.loadAll(userId: uid);
+              _notificationProvider.refresh();
+            },
           );
         }
 
@@ -79,45 +98,6 @@ class _ServixaAppState extends State<ServixaApp> {
           home: home,
         );
       },
-    );
-  }
-
-  Widget _buildShell() {
-    const pages = <Widget>[
-      HomeScreen(),
-      ServicesScreen(),
-      BookingsScreen(),
-      ProfileScreen(),
-    ];
-
-    return Scaffold(
-      body: IndexedStack(index: _selectedIndex, children: pages),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.handyman_outlined),
-            selectedIcon: Icon(Icons.handyman),
-            label: 'Services',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.event_note_outlined),
-            selectedIcon: Icon(Icons.event_note),
-            label: 'Bookings',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: 'Profile',
-          ),
-        ],
-      ),
     );
   }
 }
