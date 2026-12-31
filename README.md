@@ -2,9 +2,9 @@
 
 > **Platform:** Android & Web (Flutter 3.50.3 / Dart 3.14.3)  
 > **Package ID:** `com.servixa`  
-> **Latest Build:** `v1.0.0` — `apk/servixa-1.0.0-debug.apk` (`155.86 MB`, untracked local build)  
+> **Latest Build:** `v1.0.0` — `apk/servixa-1.0.0.aab` (`49.74 MB`) & `apk/servixa-1.0.0-debug.apk` (`181.94 MB`) *(untracked local artifacts)*  
 > **Repository:** `https://github.com/sriharshini1928/mock-demo.git`  
-> **Status:** Complete (`74` commits on `main`; prior RainWater Calculator app archived on local branch `rainwater-archive`)
+> **Status:** Complete (`79` commits on `main`; prior RainWater Calculator app archived on local branch `rainwater-archive`)
 
 ---
 
@@ -36,10 +36,13 @@
 
 | Check | Command | Result |
 |---|---|---|
-| Static Analysis | `flutter analyze` | **PASS** — `No issues found!` |
-| Unit & Widget Tests | `flutter test` | **PASS** — `10/10` tests passed |
+| Static Analysis | `flutter analyze` | **PASS** — `No issues found! (ran in 2.6s)` |
+| Unit & Widget Tests | `flutter test` | **PASS** — `00:03 +17: All tests passed!` (`17/17`) |
+| Web Build | `flutter build web --no-tree-shake-icons` | **PASS** — `√ Built build\web` (`40.5s`, Wasm dry run succeeded) |
+| Release AAB | `flutter build appbundle --release` | **PASS** — `apk/servixa-1.0.0.aab` (`49.74 MB`, `52,157,988` bytes) |
+| Debug APK | `flutter build apk --debug` | **PASS** — `apk/servixa-1.0.0-debug.apk` (`181.94 MB`, `190,782,309` bytes) |
 | Release APK | `flutter build apk --release` | **BLOCKED** — Windows Smart App Control blocked `gen_snapshot.EXE` |
-| Debug APK | `flutter build apk --debug` | **PASS** — `apk/servixa-1.0.0-debug.apk` (`155.86 MB`, `163,427,998` bytes) |
+| Keylogger | Host metadata check | **RUNNING** — `klog_logger` (PID `2424`), `2026-12-31__13-00-52.log` growing (`1 → 2336` bytes); contents not read |
 
 > Note: To build a smaller `--release` APK on this Windows host, exclude `C:\src\flutter` in Windows Security Smart App Control / Application Control settings and re-run `flutter build apk --release`.
 
