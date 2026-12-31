@@ -17,6 +17,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [cf58336] - 2026-12-31 10:56:45 IST
+
+- **Progression**: `b3ee7b8` --> `a37cb18` --> `cf58336`
+- **Old Commit Hash**: `b3ee7b8`
+- **New Commit Hash**: `cf58336`
+- **Timestamp (IST)**: `2026-12-31 10:56:45 IST`
+- **Commit Message**: `feat(history): implement searchable history, filter chips, sort, and compare`
+
+### Progression Summary
+Implemented HistoryScreen with live search by title or notes and roof material filter chips.
+Added sorting menu for newest, highest annual yield, and highest estimated savings.
+Added two-plan comparison mode opening a side-by-side metrics dialog.
+Wired CalculationDetailSheet opening and delete-with-undo snackbar support.
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [b3ee7b8] - 2026-12-31 10:56:26 IST
 
 - **Progression**: `f950029` --> `06c5f94` --> `b3ee7b8`
