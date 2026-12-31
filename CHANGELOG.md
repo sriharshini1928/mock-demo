@@ -4,41 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [89905fc] - 2026-12-31 13:12:24 IST
 
+- **Progression**: `83ee659` --> `00f27bd` --> `d8524ed` --> `f85591a` --> `89905fc`
+- **Old Commit Hash**: `83ee659`
+- **New Commit Hash**: `89905fc`
+- **Timestamp (IST)**: `2026-12-31 13:12:24 IST`
+- **Commit Message**: `fix(ui): improve dark-mode contrast and responsive layouts across screens`
 
+### Progression Summary
+Added expanded widget tests (onboarding, login, dashboard, search, request form validation, profile/theme switching) and fixed LoginScreen overflow and RequestFormScreen scrolling validation in `d8524ed`.
+Added `test/persistence_reload_test.dart` and verified Web compilation (`flutter build web --no-tree-shake-icons`) containing `localStorage` and Servixa keys in `f85591a`.
+Audited light/dark themes and responsive layouts across 10 screens, replacing hardcoded indigo/red colors with `colorScheme` tokens and fixing `DropdownButton` and narrow-screen overflows in `89905fc`.
+Verified `flutter analyze` (0 issues) and `flutter test` (17/17 passed) with no pending source changes remaining.
 
+### Keylogger Report
+Log files exist under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from git history only.
+No keylogger process was started or modified during this update.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+---
 
 ## [83ee659] - 2026-12-31 12:54:44 IST
 
