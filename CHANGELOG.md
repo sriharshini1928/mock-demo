@@ -29,6 +29,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [036dd8e] - 2026-12-31 12:10:15 IST
+
+- **Progression**: `5ae27cb` --> `b278b7e` --> `036dd8e`
+- **Old Commit Hash**: `5ae27cb`
+- **New Commit Hash**: `036dd8e`
+- **Timestamp (IST)**: `2026-12-31 12:10:15 IST`
+- **Commit Message**: `feat(requests): add atomic request repository, providers, and tests`
+
+### Progression Summary
+Added ServiceRequestRepository interface, RepoResult, and ServixaSnapshot models.
+Implemented LocalServiceRequestRepository with atomic join/withdraw, follow/unfollow, status history, comments, reports, and notifications.
+Added RequestProvider and NotificationProvider ChangeNotifier controllers.
+Added repositories_test.dart; flutter analyze (0 issues) and flutter test (10/10 passed).
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [5ae27cb] - 2026-12-31 11:48:42 IST
 
 - **Progression**: `adcfbfb` --> `5c217b0` --> `5ae27cb`
