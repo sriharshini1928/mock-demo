@@ -10,6 +10,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [31cf609] - 2026-12-31 10:55:18 IST
+
+- **Progression**: `02f1c8f` --> `693eca4` --> `31cf609`
+- **Old Commit Hash**: `02f1c8f`
+- **New Commit Hash**: `31cf609`
+- **Timestamp (IST)**: `2026-12-31 10:55:18 IST`
+- **Commit Message**: `feat(providers): add reactive rainwater app state controller`
+
+### Progression Summary
+Implemented RainwaterController extending ChangeNotifier to coordinate all app state.
+Added CRUD methods for calculations including edit staging and undo restore.
+Added checklist toggling, reset, settings updates, and full local data reset.
+Exposed live aggregate KPIs for total harvest, average yield, savings, and checklist progress.
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [02f1c8f] - 2026-12-31 10:55:17 IST
 
 - **Progression**: `9c6ebb7` --> `4702ad1` --> `02f1c8f`
