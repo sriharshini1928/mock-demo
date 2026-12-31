@@ -7,6 +7,7 @@ import 'bookings_screen.dart';
 import 'explore_screen.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
+import 'request_form_screen.dart';
 
 /// Five-tab main navigation shell: Home, Explore, Create, Activity, Profile.
 class MainShellScreen extends StatefulWidget {
@@ -54,7 +55,11 @@ class _MainShellScreenState extends State<MainShellScreen> {
         onNavigateTab: _selectTab,
       ),
       ExploreScreen(requestProvider: widget.requestProvider),
-      const _CreatePlaceholderView(),
+      RequestFormScreen(
+        authProvider: widget.authProvider,
+        requestProvider: widget.requestProvider,
+        onSubmitted: (_) => _selectTab(1),
+      ),
       const BookingsScreen(),
       const ProfileScreen(),
     ];
@@ -92,18 +97,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _CreatePlaceholderView extends StatelessWidget {
-  const _CreatePlaceholderView();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Create request')),
-      body: const Center(child: Text('Create service request screen')),
     );
   }
 }
