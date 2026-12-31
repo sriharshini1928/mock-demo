@@ -4,11 +4,17 @@ enum RequestStatus {
   open('Open'),
   assigned('Assigned'),
   inProgress('In Progress'),
+  resolved('Resolved'),
   completed('Completed'),
   cancelled('Cancelled');
 
   const RequestStatus(this.label);
   final String label;
+
+  bool get isTerminal =>
+      this == RequestStatus.resolved ||
+      this == RequestStatus.completed ||
+      this == RequestStatus.cancelled;
 
   static RequestStatus fromName(String? value) {
     return RequestStatus.values.firstWhere(
