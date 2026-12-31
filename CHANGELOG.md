@@ -6,6 +6,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [aae22e8] - 2026-12-31 10:54:12 IST
+
+- **Progression**: `7d8fec6` --> `25c8966` --> `aae22e8`
+- **Old Commit Hash**: `7d8fec6`
+- **New Commit Hash**: `aae22e8`
+- **Timestamp (IST)**: `2026-12-31 10:54:12 IST`
+- **Commit Message**: `feat(models): add calculation, settings, checklist, and guide models`
+
+### Progression Summary
+Added AppSettings with UnitSystem and AppThemePreference enums and JSON serialization.
+Added RainwaterCalculation and MonthlyHarvest domain models with copyWith and safe parsing.
+Added ChecklistItem model for persisted setup and maintenance tracking.
+Added GuideArticle and FaqItem models for offline educational guidance.
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [7d8fec6] - 2026-12-31 10:53:55 IST
 
 - **Progression**: `f1f3b39` --> `c032b30` --> `7d8fec6`
