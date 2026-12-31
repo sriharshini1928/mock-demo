@@ -279,32 +279,43 @@ class _RequestFormScreenState extends State<RequestFormScreen> {
                     validator: AppValidators.location,
                   ),
                   const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextFormField(
-                          controller: _budgetController,
-                          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                          decoration: const InputDecoration(
-                            labelText: 'Est. budget (optional)',
-                            prefixIcon: Icon(Icons.payments_outlined),
-                          ),
-                          validator: AppValidators.budget,
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final budgetField = TextFormField(
+                        controller: _budgetController,
+                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        decoration: const InputDecoration(
+                          labelText: 'Est. budget (optional)',
+                          prefixIcon: Icon(Icons.payments_outlined),
                         ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: TextFormField(
-                          controller: _participantsController,
-                          keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Max participants',
-                            prefixIcon: Icon(Icons.groups_outlined),
-                          ),
-                          validator: AppValidators.maxParticipants,
+                        validator: AppValidators.budget,
+                      );
+                      final participantsField = TextFormField(
+                        controller: _participantsController,
+                        keyboardType: TextInputType.number,
+                        decoration: const InputDecoration(
+                          labelText: 'Max participants',
+                          prefixIcon: Icon(Icons.groups_outlined),
                         ),
-                      ),
-                    ],
+                        validator: AppValidators.maxParticipants,
+                      );
+                      if (constraints.maxWidth < 380) {
+                        return Column(
+                          children: [
+                            budgetField,
+                            const SizedBox(height: 12),
+                            participantsField,
+                          ],
+                        );
+                      }
+                      return Row(
+                        children: [
+                          Expanded(child: budgetField),
+                          const SizedBox(width: 12),
+                          Expanded(child: participantsField),
+                        ],
+                      );
+                    },
                   ),
                   const SizedBox(height: 16),
                   Text(
@@ -354,12 +365,15 @@ class _RequestFormScreenState extends State<RequestFormScreen> {
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 8),
-                  SegmentedButton<ContactPreference>(
-                    segments: ContactPreference.values
-                        .map((pref) => ButtonSegment(value: pref, label: Text(pref.label)))
-                        .toList(),
-                    selected: {_contactPreference},
-                    onSelectionChanged: (sel) => setState(() => _contactPreference = sel.first),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: SegmentedButton<ContactPreference>(
+                      segments: ContactPreference.values
+                          .map((pref) => ButtonSegment(value: pref, label: Text(pref.label)))
+                          .toList(),
+                      selected: {_contactPreference},
+                      onSelectionChanged: (sel) => setState(() => _contactPreference = sel.first),
+                    ),
                   ),
                   const SizedBox(height: 16),
                   Row(

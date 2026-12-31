@@ -97,13 +97,13 @@ class ProfileScreen extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         radius: 28,
-                        backgroundColor: AppColors.primary.withValues(alpha: 0.14),
+                        backgroundColor: colors.primary.withValues(alpha: 0.14),
                         child: Text(
                           user.name.isNotEmpty ? user.name[0].toUpperCase() : 'S',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
-                            color: AppColors.primary,
+                            color: colors.primary,
                           ),
                         ),
                       ),
@@ -162,7 +162,7 @@ class ProfileScreen extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: _ProfileStat(label: 'Posted', value: '$createdCount', color: AppColors.primary),
+                    child: _ProfileStat(label: 'Posted', value: '$createdCount', color: colors.primary),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -191,7 +191,7 @@ class ProfileScreen extends StatelessWidget {
                             children: [
                               const Icon(Icons.location_on_outlined, size: 16),
                               const SizedBox(width: 8),
-                              Text(user.location),
+                              Expanded(child: Text(user.location)),
                             ],
                           ),
                         if (user.phone.isNotEmpty) ...[
@@ -200,7 +200,7 @@ class ProfileScreen extends StatelessWidget {
                             children: [
                               const Icon(Icons.phone_outlined, size: 16),
                               const SizedBox(width: 8),
-                              Text(user.phone),
+                              Expanded(child: Text(user.phone)),
                             ],
                           ),
                         ],
@@ -209,7 +209,7 @@ class ProfileScreen extends StatelessWidget {
                           children: [
                             const Icon(Icons.calendar_today_outlined, size: 16),
                             const SizedBox(width: 8),
-                            Text('Member since ${DateFormatter.formatDate(user.joinedAt)}'),
+                            Expanded(child: Text('Member since ${DateFormatter.formatDate(user.joinedAt)}')),
                           ],
                         ),
                       ],
@@ -326,7 +326,7 @@ class ProfileScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 OutlinedButton.icon(
                   onPressed: () => authProvider!.logout(),
-                  style: OutlinedButton.styleFrom(foregroundColor: AppColors.error),
+                  style: OutlinedButton.styleFrom(foregroundColor: colors.error),
                   icon: const Icon(Icons.logout),
                   label: const Text('Sign out'),
                 ),

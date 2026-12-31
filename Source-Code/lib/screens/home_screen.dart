@@ -173,29 +173,26 @@ class _HomeScreenState extends State<HomeScreen> {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          controller: _searchController,
-                          onChanged: (_) => setState(() {}),
-                          decoration: InputDecoration(
-                            hintText: 'Search requests, services...',
-                            prefixIcon: const Icon(Icons.search),
-                            suffixIcon: _searchController.text.isNotEmpty
-                                ? IconButton(
-                                    onPressed: () {
-                                      _searchController.clear();
-                                      setState(() {});
-                                    },
-                                    icon: const Icon(Icons.clear),
-                                  )
-                                : null,
-                          ),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final searchField = TextField(
+                        controller: _searchController,
+                        onChanged: (_) => setState(() {}),
+                        decoration: InputDecoration(
+                          hintText: 'Search requests, services...',
+                          prefixIcon: const Icon(Icons.search),
+                          suffixIcon: _searchController.text.isNotEmpty
+                              ? IconButton(
+                                  onPressed: () {
+                                    _searchController.clear();
+                                    setState(() {});
+                                  },
+                                  icon: const Icon(Icons.clear),
+                                )
+                              : null,
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                      Container(
+                      );
+                      final areaPicker = Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         decoration: BoxDecoration(
                           color: colors.surface,
@@ -204,6 +201,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         child: DropdownButtonHideUnderline(
                           child: DropdownButton<String>(
+                            isExpanded: true,
                             value: neighborhoods.contains(_selectedNeighborhood)
                                 ? _selectedNeighborhood
                                 : 'All areas',
@@ -212,10 +210,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 .map(
                                   (area) => DropdownMenuItem(
                                     value: area,
-                                    child: ConstrainedBox(
-                                      constraints: const BoxConstraints(maxWidth: 110),
-                                      child: Text(area, overflow: TextOverflow.ellipsis),
-                                    ),
+                                    child: Text(area, overflow: TextOverflow.ellipsis),
                                   ),
                                 )
                                 .toList(),
@@ -224,8 +219,28 @@ class _HomeScreenState extends State<HomeScreen> {
                             },
                           ),
                         ),
-                      ),
-                    ],
+                      );
+                      if (constraints.maxWidth < 400) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            searchField,
+                            const SizedBox(height: 10),
+                            areaPicker,
+                          ],
+                        );
+                      }
+                      return Row(
+                        children: [
+                          Expanded(child: searchField),
+                          const SizedBox(width: 10),
+                          SizedBox(
+                            width: 165,
+                            child: areaPicker,
+                          ),
+                        ],
+                      );
+                    },
                   ),
                   const SizedBox(height: 18),
                   Row(
@@ -234,7 +249,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: _StatusCountCard(
                           label: 'Open',
                           count: openCount,
-                          color: AppColors.primary,
+                          color: colors.primary,
                           icon: Icons.radio_button_checked,
                         ),
                       ),

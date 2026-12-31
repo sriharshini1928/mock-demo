@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../providers/auth_provider.dart';
 import '../services/seed_data_service.dart';
-import '../theme/app_colors.dart';
 import '../utils/validators.dart';
 import 'forgot_password_screen.dart';
 import 'register_screen.dart';
@@ -79,13 +78,13 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: Container(
                             padding: const EdgeInsets.all(14),
                             decoration: BoxDecoration(
-                              color: AppColors.primary.withValues(alpha: 0.12),
+                              color: colors.primary.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(16),
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.handyman_rounded,
                               size: 30,
-                              color: AppColors.primary,
+                              color: colors.primary,
                             ),
                           ),
                         ),

@@ -361,8 +361,8 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
         final statusColor = switch (request.status) {
           RequestStatus.resolved || RequestStatus.completed => AppColors.success,
           RequestStatus.inProgress => AppColors.warning,
-          RequestStatus.cancelled => AppColors.error,
-          _ => AppColors.primary,
+          RequestStatus.cancelled => colors.error,
+          _ => colors.primary,
         };
 
         return Scaffold(
@@ -709,7 +709,7 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
                     padding: const EdgeInsets.only(bottom: 8),
                     child: Card(
                       child: ListTile(
-                        leading: const Icon(Icons.history, color: AppColors.primary),
+                        leading: Icon(Icons.history, color: colors.primary),
                         title: Text(
                           entry.fromStatus == null
                               ? 'Created as ${entry.toStatus.label}'
@@ -824,7 +824,14 @@ class _MetaRow extends StatelessWidget {
           Icon(icon, size: 17, color: Theme.of(context).colorScheme.onSurfaceVariant),
           const SizedBox(width: 8),
           Expanded(child: Text(label)),
-          Text(value, style: const TextStyle(fontWeight: FontWeight.w700)),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+          ),
         ],
       ),
     );

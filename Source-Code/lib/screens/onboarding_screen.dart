@@ -88,10 +88,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           width: 112,
                           height: 112,
                           decoration: BoxDecoration(
-                            color: slide.accent.withValues(alpha: 0.14),
+                            color: (index == 0 ? colors.primary : slide.accent).withValues(alpha: 0.14),
                             shape: BoxShape.circle,
                           ),
-                          child: Icon(slide.icon, size: 52, color: slide.accent),
+                          child: Icon(
+                            slide.icon,
+                            size: 52,
+                            color: index == 0 ? colors.primary : slide.accent,
+                          ),
                         ),
                         const SizedBox(height: 28),
                         Text(

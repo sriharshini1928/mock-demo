@@ -5,7 +5,6 @@ import '../models/service_request.dart';
 import '../providers/auth_provider.dart';
 import '../providers/notification_provider.dart';
 import '../providers/request_provider.dart';
-import '../theme/app_colors.dart';
 import '../utils/date_formatter.dart';
 import 'request_detail_screen.dart';
 
@@ -180,7 +179,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                             padding: const EdgeInsets.all(10),
                                             decoration: BoxDecoration(
                                               color: (isUnread
-                                                      ? AppColors.primary
+                                                      ? colors.primary
                                                       : colors.onSurfaceVariant)
                                                   .withValues(alpha: 0.12),
                                               borderRadius: BorderRadius.circular(12),
@@ -189,7 +188,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                               _iconFor(item.type),
                                               size: 20,
                                               color: isUnread
-                                                  ? AppColors.primary
+                                                  ? colors.primary
                                                   : colors.onSurfaceVariant,
                                             ),
                                           ),
@@ -201,7 +200,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                                 width: 10,
                                                 height: 10,
                                                 decoration: BoxDecoration(
-                                                  color: AppColors.primary,
+                                                  color: colors.primary,
                                                   shape: BoxShape.circle,
                                                   border: Border.all(
                                                     color: colors.surface,
@@ -250,7 +249,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                                   ?.copyWith(color: colors.onSurfaceVariant),
                                             ),
                                             const SizedBox(height: 8),
-                                            Row(
+                                            Wrap(
+                                              spacing: 8,
+                                              runSpacing: 4,
+                                              crossAxisAlignment: WrapCrossAlignment.center,
                                               children: [
                                                 Text(
                                                   item.type.label,
@@ -259,25 +261,22 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                                       .labelSmall
                                                       ?.copyWith(
                                                         color: isUnread
-                                                            ? AppColors.primary
+                                                            ? colors.primary
                                                             : colors.onSurfaceVariant,
                                                         fontWeight: FontWeight.w600,
                                                       ),
                                                 ),
-                                                if (hasLink) ...[
-                                                  const SizedBox(width: 8),
+                                                if (hasLink)
                                                   Text(
                                                     '• Open request →',
                                                     style: Theme.of(context)
                                                         .textTheme
                                                         .labelSmall
                                                         ?.copyWith(
-                                                          color: AppColors.primary,
+                                                          color: colors.primary,
                                                           fontWeight: FontWeight.w700,
                                                         ),
                                                   ),
-                                                ],
-                                                const Spacer(),
                                                 if (isUnread)
                                                   TextButton.icon(
                                                     style: TextButton.styleFrom(

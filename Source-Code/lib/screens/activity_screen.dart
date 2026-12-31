@@ -270,8 +270,8 @@ class ActivityScreen extends StatelessWidget {
           final statusColor = switch (req.status) {
             RequestStatus.resolved || RequestStatus.completed => AppColors.success,
             RequestStatus.inProgress => AppColors.warning,
-            RequestStatus.cancelled => AppColors.error,
-            _ => AppColors.primary,
+            RequestStatus.cancelled => colors.error,
+            _ => colors.primary,
           };
           final canEdit = req.createdByUserId == _actor.id &&
               (req.status == RequestStatus.open || req.status == RequestStatus.inProgress);
@@ -367,7 +367,7 @@ class ActivityScreen extends StatelessWidget {
                           TextButton.icon(
                             style: TextButton.styleFrom(
                               visualDensity: VisualDensity.compact,
-                              foregroundColor: AppColors.error,
+                              foregroundColor: colors.error,
                             ),
                             onPressed: () => _transition(context, req, RequestStatus.cancelled),
                             icon: const Icon(Icons.cancel_outlined, size: 15),

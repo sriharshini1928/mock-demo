@@ -390,8 +390,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           final statusColor = switch (req.status) {
                             RequestStatus.resolved || RequestStatus.completed => AppColors.success,
                             RequestStatus.inProgress => AppColors.warning,
-                            RequestStatus.cancelled => AppColors.error,
-                            _ => AppColors.primary,
+                            RequestStatus.cancelled => colors.error,
+                            _ => colors.primary,
                           };
                           return Card(
                             child: InkWell(
