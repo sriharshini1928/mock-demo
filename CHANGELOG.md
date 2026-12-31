@@ -9,6 +9,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [02f1c8f] - 2026-12-31 10:55:17 IST
+
+- **Progression**: `9c6ebb7` --> `4702ad1` --> `02f1c8f`
+- **Old Commit Hash**: `9c6ebb7`
+- **New Commit Hash**: `02f1c8f`
+- **Timestamp (IST)**: `2026-12-31 10:55:17 IST`
+- **Commit Message**: `feat(services): add guide repository, checklist, and FAQs`
+
+### Progression Summary
+Added GuideRepository containing four practical rainwater harvesting guide articles.
+Defined six default pre-monsoon, filtration, storage, and overflow checklist items.
+Added five offline FAQ entries explaining formulas, roof runoff, safety, and storage.
+Structured content using GuideArticle, ChecklistItem, and FaqItem models.
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [9c6ebb7] - 2026-12-31 10:55:16 IST
 
 - **Progression**: `0a41a3f` --> `f28bc5e` --> `9c6ebb7`
