@@ -15,12 +15,14 @@ class HomeScreen extends StatefulWidget {
     this.requestProvider,
     this.notificationProvider,
     this.onNavigateTab,
+    this.onOpenRequest,
   });
 
   final AuthProvider? authProvider;
   final RequestProvider? requestProvider;
   final NotificationProvider? notificationProvider;
   final ValueChanged<int>? onNavigateTab;
+  final ValueChanged<ServiceRequest>? onOpenRequest;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -409,6 +411,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         padding: const EdgeInsets.only(bottom: 10),
                         child: Card(
                           child: ListTile(
+                            onTap: () => widget.onOpenRequest?.call(req),
                             leading: Container(
                               padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(

@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../providers/auth_provider.dart';
 import '../providers/notification_provider.dart';
 import '../providers/request_provider.dart';
-import 'bookings_screen.dart';
+import 'activity_screen.dart';
 import 'explore_screen.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
@@ -17,11 +17,15 @@ class MainShellScreen extends StatefulWidget {
     required this.authProvider,
     required this.requestProvider,
     required this.notificationProvider,
+    this.themeMode = ThemeMode.system,
+    this.onThemeModeChanged,
   });
 
   final AuthProvider authProvider;
   final RequestProvider requestProvider;
   final NotificationProvider notificationProvider;
+  final ThemeMode themeMode;
+  final ValueChanged<ThemeMode>? onThemeModeChanged;
 
   @override
   State<MainShellScreen> createState() => _MainShellScreenState();
@@ -54,6 +58,17 @@ class _MainShellScreenState extends State<MainShellScreen> {
         requestProvider: widget.requestProvider,
         notificationProvider: widget.notificationProvider,
         onNavigateTab: _selectTab,
+        onOpenRequest: (req) {
+          Navigator.of(context).push<void>(
+            MaterialPageRoute<void>(
+              builder: (_) => RequestDetailScreen(
+                requestId: req.id,
+                authProvider: widget.authProvider,
+                requestProvider: widget.requestProvider,
+              ),
+            ),
+          );
+        },
       ),
       ExploreScreen(
         requestProvider: widget.requestProvider,
@@ -74,8 +89,17 @@ class _MainShellScreenState extends State<MainShellScreen> {
         requestProvider: widget.requestProvider,
         onSubmitted: (_) => _selectTab(1),
       ),
-      const BookingsScreen(),
-      const ProfileScreen(),
+      ActivityScreen(
+        authProvider: widget.authProvider,
+        requestProvider: widget.requestProvider,
+        notificationProvider: widget.notificationProvider,
+      ),
+      ProfileScreen(
+        authProvider: widget.authProvider,
+        requestProvider: widget.requestProvider,
+        themeMode: widget.themeMode,
+        onThemeModeChanged: widget.onThemeModeChanged,
+      ),
     ];
 
     return Scaffold(

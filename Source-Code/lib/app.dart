@@ -34,6 +34,7 @@ class _ServixaAppState extends State<ServixaApp> {
   late final bool _ownsAuth;
   late final bool _ownsRequest;
   late final bool _ownsNote;
+  ThemeMode _themeMode = ThemeMode.system;
 
   @override
   void initState() {
@@ -69,6 +70,8 @@ class _ServixaAppState extends State<ServixaApp> {
             authProvider: _authProvider,
             requestProvider: _requestProvider,
             notificationProvider: _notificationProvider,
+            themeMode: _themeMode,
+            onThemeModeChanged: (mode) => setState(() => _themeMode = mode),
           );
         } else if (!_authProvider.isInitialized) {
           home = const Scaffold(
@@ -94,7 +97,7 @@ class _ServixaAppState extends State<ServixaApp> {
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
-          themeMode: ThemeMode.system,
+          themeMode: _themeMode,
           home: home,
         );
       },
