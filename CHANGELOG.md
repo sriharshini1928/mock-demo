@@ -37,6 +37,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [454249d] - 2026-12-31 12:47:44 IST
+
+- **Progression**: `08f0e7a` --> `00d8115` --> `454249d`
+- **Old Commit Hash**: `08f0e7a`
+- **New Commit Hash**: `454249d`
+- **Timestamp (IST)**: `2026-12-31 12:47:44 IST`
+- **Commit Message**: `feat(activity,notifications): add NotificationScreen and full ActivityScreen actions`
+
+### Progression Summary
+Added dedicated NotificationScreen with unread dot/highlight indicators, All/Unread filter chips, mark-as-read, mark-all-read, pull-to-refresh, and RequestDetailScreen navigation.
+Upgraded ActivityScreen with Created, Joined, Following, and Resolved/Closed tabs plus quick actions (Details, Edit, Resolve, Cancel with confirm, Withdraw, Unfollow) and notification bell.
+Updated HomeScreen notification bell to navigate directly to NotificationScreen.
+Verified flutter analyze (0 issues) and flutter test (10/10 passed).
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [08f0e7a] - 2026-12-31 12:43:03 IST
 
 - **Progression**: `e091893` --> `deabb90` --> `08f0e7a`
