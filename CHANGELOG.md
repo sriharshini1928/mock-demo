@@ -8,6 +8,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [9c6ebb7] - 2026-12-31 10:55:16 IST
+
+- **Progression**: `0a41a3f` --> `f28bc5e` --> `9c6ebb7`
+- **Old Commit Hash**: `0a41a3f`
+- **New Commit Hash**: `9c6ebb7`
+- **Timestamp (IST)**: `2026-12-31 10:55:16 IST`
+- **Commit Message**: `feat(services): add offline storage service using shared_preferences`
+
+### Progression Summary
+Added StorageService for offline JSON persistence of calculations, settings, and checklist states.
+Backed storage by shared_preferences with optional injection for testability.
+Added safe error handling to return clean defaults if stored JSON is missing or malformed.
+Included clearAll helper to support full local data reset from Settings.
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [0a41a3f] - 2026-12-31 10:54:55 IST
 
 - **Progression**: `aae22e8` --> `6fad618` --> `0a41a3f`
