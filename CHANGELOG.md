@@ -14,6 +14,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [e2fb31a] - 2026-12-31 10:56:02 IST
+
+- **Progression**: `ba3e346` --> `84a983f` --> `e2fb31a`
+- **Old Commit Hash**: `ba3e346`
+- **New Commit Hash**: `e2fb31a`
+- **Timestamp (IST)**: `2026-12-31 10:56:02 IST`
+- **Commit Message**: `feat(calculator): add results summary card, tank sizing, and monthly chart`
+
+### Progression Summary
+Added CalculatorResultsView displaying annual and monthly average rainwater harvest.
+Highlighted recommended standard tank size and estimated annual water-bill savings.
+Included a demand-coverage progress bar reflecting household usage offset.
+Embedded MonthlyBarChart to visualize seasonal yield distribution.
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [ba3e346] - 2026-12-31 10:56:01 IST
 
 - **Progression**: `9719b51` --> `5f29243` --> `ba3e346`
