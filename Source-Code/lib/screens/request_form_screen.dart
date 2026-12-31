@@ -227,9 +227,11 @@ class _RequestFormScreenState extends State<RequestFormScreen> {
             )
           : Form(
               key: _formKey,
-              child: ListView(
+              child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-                children: [
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
                   TextFormField(
                     controller: _titleController,
                     textCapitalization: TextCapitalization.sentences,
@@ -444,6 +446,7 @@ class _RequestFormScreenState extends State<RequestFormScreen> {
                     label: Text(_isEditing ? 'Save changes' : 'Post request'),
                   ),
                 ],
+                ),
               ),
             ),
     );
