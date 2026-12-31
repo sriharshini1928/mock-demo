@@ -4,9 +4,9 @@ import '../providers/auth_provider.dart';
 import '../providers/notification_provider.dart';
 import '../providers/request_provider.dart';
 import 'bookings_screen.dart';
+import 'explore_screen.dart';
 import 'home_screen.dart';
 import 'profile_screen.dart';
-import 'services_screen.dart';
 
 /// Five-tab main navigation shell: Home, Explore, Create, Activity, Profile.
 class MainShellScreen extends StatefulWidget {
@@ -53,7 +53,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
         notificationProvider: widget.notificationProvider,
         onNavigateTab: _selectTab,
       ),
-      const ServicesScreen(),
+      ExploreScreen(requestProvider: widget.requestProvider),
       const _CreatePlaceholderView(),
       const BookingsScreen(),
       const ProfileScreen(),
