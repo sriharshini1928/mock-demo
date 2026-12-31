@@ -38,6 +38,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [94494cc] - 2026-12-31 12:51:13 IST
+
+- **Progression**: `454249d` --> `cb61980` --> `94494cc`
+- **Old Commit Hash**: `454249d`
+- **New Commit Hash**: `94494cc`
+- **Timestamp (IST)**: `2026-12-31 12:51:13 IST`
+- **Commit Message**: `feat(profile): add EditProfile, Settings, Help, Privacy, and About screens`
+
+### Progression Summary
+Added updateProfile persistence across AuthRepository, LocalAuthRepository, and AuthProvider.
+Implemented EditProfileScreen, SettingsScreen (theme switcher, notification toggles, sign-out confirm), HelpScreen, PrivacyScreen, and AboutScreen.
+Upgraded ProfileScreen with navigation hub links, stats, moderation queue, inline theme toggle, and sign-out.
+Verified flutter analyze (0 issues) and flutter test (10/10 passed).
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [454249d] - 2026-12-31 12:47:44 IST
 
 - **Progression**: `08f0e7a` --> `00d8115` --> `454249d`
