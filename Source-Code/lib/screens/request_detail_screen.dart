@@ -9,6 +9,7 @@ import '../services/share_service.dart';
 import '../theme/app_colors.dart';
 import '../utils/date_formatter.dart';
 import '../utils/status_transition.dart';
+import '../utils/validators.dart';
 import 'request_form_screen.dart';
 
 class RequestDetailScreen extends StatefulWidget {
@@ -30,7 +31,14 @@ class RequestDetailScreen extends StatefulWidget {
 }
 
 class _RequestDetailScreenState extends State<RequestDetailScreen> {
+  final _commentController = TextEditingController();
   bool _busy = false;
+
+  @override
+  void dispose() {
+    _commentController.dispose();
+    super.dispose();
+  }
 
   AppUser get _actor =>
       widget.authProvider.currentUser ??
@@ -140,6 +148,91 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
     );
   }
 
+  Future<void> _handleTransition(ServiceRequest request, RequestStatus target) async {
+    if (_busy) return;
+    final noteController = TextEditingController();
+
+    if (target == RequestStatus.cancelled) {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Cancel request?'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('Cancellation is permanent and locks this request.'),
+              const SizedBox(height: 12),
+              TextField(
+                controller: noteController,
+                decoration: const InputDecoration(
+                  labelText: 'Reason / note (optional)',
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: const Text('Keep open'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: const Text('Confirm cancel'),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true) {
+        noteController.dispose();
+        return;
+      }
+    }
+
+    setState(() => _busy = true);
+    final ok = await widget.requestProvider.transitionStatus(
+      requestId: request.id,
+      nextStatus: target,
+      actor: _actor,
+      note: noteController.text,
+    );
+    noteController.dispose();
+    if (!mounted) return;
+    setState(() => _busy = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          ok
+              ? 'Status updated to ${target.label}.'
+              : (widget.requestProvider.errorMessage ?? 'Status change denied.'),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _submitComment(ServiceRequest request) async {
+    final err = AppValidators.comment(_commentController.text);
+    if (err != null) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(err)));
+      return;
+    }
+    if (_busy) return;
+    setState(() => _busy = true);
+    final ok = await widget.requestProvider.addComment(
+      requestId: request.id,
+      actor: _actor,
+      message: _commentController.text,
+    );
+    if (!mounted) return;
+    setState(() => _busy = false);
+    if (ok) {
+      _commentController.clear();
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(widget.requestProvider.errorMessage ?? 'Could not post comment.')),
+      );
+    }
+  }
+
   Future<void> _showReportDialog(ServiceRequest request) async {
     var selectedReason = ReportReason.misleading;
     final detailsController = TextEditingController();
@@ -228,9 +321,26 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
 
         final colors = Theme.of(context).colorScheme;
         final participants = widget.requestProvider.activeParticipantsFor(request.id);
+        final history = widget.requestProvider.historyFor(request.id);
+        final comments = widget.requestProvider.commentsFor(request.id);
         final isCreator = _actor.id == request.createdByUserId;
         final hasJoined = widget.requestProvider.hasJoined(request.id, _actor.id);
         final isFollowing = widget.requestProvider.isFollowing(request.id);
+        final startDecision = StatusTransition.evaluate(
+          request: request,
+          nextStatus: RequestStatus.inProgress,
+          actor: _actor,
+        );
+        final resolveDecision = StatusTransition.evaluate(
+          request: request,
+          nextStatus: RequestStatus.resolved,
+          actor: _actor,
+        );
+        final cancelDecision = StatusTransition.evaluate(
+          request: request,
+          nextStatus: RequestStatus.cancelled,
+          actor: _actor,
+        );
         final joinDecision = StatusTransition.evaluateJoin(
           request: request,
           actor: _actor,
@@ -475,6 +585,217 @@ class _RequestDetailScreenState extends State<RequestDetailScreen> {
                     ),
                   ),
                 ),
+              const SizedBox(height: 22),
+              Text(
+                'Status tracking',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 8),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          RequestStatus.open,
+                          RequestStatus.inProgress,
+                          RequestStatus.resolved,
+                          RequestStatus.cancelled,
+                        ].map((st) {
+                          final active = request.status == st;
+                          final badgeColor = switch (st) {
+                            RequestStatus.resolved => AppColors.success,
+                            RequestStatus.inProgress => AppColors.warning,
+                            RequestStatus.cancelled => AppColors.error,
+                            _ => AppColors.primary,
+                          };
+                          return Chip(
+                            label: Text(
+                              st.label,
+                              style: TextStyle(
+                                fontWeight: active ? FontWeight.w800 : FontWeight.w500,
+                                color: active ? badgeColor : colors.onSurfaceVariant,
+                              ),
+                            ),
+                            backgroundColor: active ? badgeColor.withValues(alpha: 0.14) : null,
+                            side: BorderSide(color: active ? badgeColor : colors.outlineVariant),
+                            visualDensity: VisualDensity.compact,
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: 12),
+                      if (StatusTransition.isTerminal(request.status))
+                        Text(
+                          'This request is in a terminal state (${request.status.label}) and is permanently locked.',
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                color: colors.onSurfaceVariant,
+                              ),
+                        )
+                      else ...[
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            if (request.status == RequestStatus.open ||
+                                request.status == RequestStatus.assigned)
+                              FilledButton.icon(
+                                onPressed: (_busy || !startDecision.isAllowed)
+                                    ? null
+                                    : () => _handleTransition(request, RequestStatus.inProgress),
+                                icon: const Icon(Icons.play_arrow_outlined),
+                                label: const Text('Start work'),
+                              ),
+                            if (request.status == RequestStatus.inProgress)
+                              FilledButton.icon(
+                                onPressed: (_busy || !resolveDecision.isAllowed)
+                                    ? null
+                                    : () => _handleTransition(request, RequestStatus.resolved),
+                                icon: const Icon(Icons.check_circle_outline),
+                                label: const Text('Mark resolved'),
+                              ),
+                            OutlinedButton.icon(
+                              onPressed: (_busy || !cancelDecision.isAllowed)
+                                  ? null
+                                  : () => _handleTransition(request, RequestStatus.cancelled),
+                              icon: const Icon(Icons.cancel_outlined),
+                              label: const Text('Cancel'),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        if (request.status == RequestStatus.open && !startDecision.isAllowed && startDecision.reason != null)
+                          Text(
+                            startDecision.reason!,
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                          ),
+                        if (request.status == RequestStatus.inProgress && !resolveDecision.isAllowed && resolveDecision.reason != null)
+                          Text(
+                            resolveDecision.reason!,
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                          ),
+                        if (!cancelDecision.isAllowed && cancelDecision.reason != null)
+                          Text(
+                            cancelDecision.reason!,
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                          ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 22),
+              Text(
+                'Status history (${history.length})',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 8),
+              if (history.isEmpty)
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Text(
+                      'No status changes recorded yet.',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                    ),
+                  ),
+                )
+              else
+                ...history.map(
+                  (entry) => Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Card(
+                      child: ListTile(
+                        leading: const Icon(Icons.history, color: AppColors.primary),
+                        title: Text(
+                          entry.fromStatus == null
+                              ? 'Created as ${entry.toStatus.label}'
+                              : '${entry.fromStatus!.label} → ${entry.toStatus.label}',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                        subtitle: Text(
+                          '${entry.changedByName} · ${DateFormatter.formatDateTime(entry.changedAt)}'
+                          '${entry.note.isNotEmpty ? '\n${entry.note}' : ''}',
+                        ),
+                        isThreeLine: entry.note.isNotEmpty,
+                      ),
+                    ),
+                  ),
+                ),
+              const SizedBox(height: 22),
+              Text(
+                'Community comments (${comments.length})',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 8),
+              if (comments.isEmpty)
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Text(
+                      'No comments yet. Start the conversation below.',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                    ),
+                  ),
+                )
+              else
+                ...comments.map(
+                  (cmt) => Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Card(
+                      child: ListTile(
+                        leading: CircleAvatar(
+                          radius: 16,
+                          child: Text(cmt.authorName.isNotEmpty ? cmt.authorName[0] : '?'),
+                        ),
+                        title: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                cmt.authorName,
+                                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                              ),
+                            ),
+                            Text(
+                              DateFormatter.formatRelative(cmt.createdAt),
+                              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                                    color: colors.onSurfaceVariant,
+                                  ),
+                            ),
+                          ],
+                        ),
+                        subtitle: Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(cmt.message),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _commentController,
+                      decoration: const InputDecoration(
+                        hintText: 'Write an update or question...',
+                        prefixIcon: Icon(Icons.comment_outlined),
+                      ),
+                      onSubmitted: (_) => _submitComment(request),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton.filled(
+                    tooltip: 'Post comment',
+                    onPressed: _busy ? null : () => _submitComment(request),
+                    icon: const Icon(Icons.send),
+                  ),
+                ],
+              ),
             ],
           ),
         );
