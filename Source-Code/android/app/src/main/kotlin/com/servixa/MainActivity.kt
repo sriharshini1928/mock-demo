@@ -1,4 +1,4 @@
-package com.example.rainwater_calculator
+package com.servixa
 
 import io.flutter.embedding.android.FlutterActivity
 
