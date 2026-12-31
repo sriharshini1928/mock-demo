@@ -5,6 +5,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 ---
 
 
+
+## [7d8fec6] - 2026-12-31 10:53:55 IST
+
+- **Progression**: `f1f3b39` --> `c032b30` --> `7d8fec6`
+- **Old Commit Hash**: `f1f3b39`
+- **New Commit Hash**: `7d8fec6`
+- **Timestamp (IST)**: `2026-12-31 10:53:55 IST`
+- **Commit Message**: `feat(core): add domain constants, roof materials, and rainfall presets`
+
+### Progression Summary
+Added AppConstants with default parameters, conversion factors, tank sizes, and rainfall profiles.
+Added RoofMaterial, RainfallPreset, and PropertyPreset catalog definitions in roof_materials.dart.
+Included urban flat, suburban home, and farmhouse quick-start templates for the dashboard.
+Provided helper lookup methods for safe material and climate preset resolution.
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [f1f3b39] - 2026-12-31 10:53:39 IST
 
 - **Progression**: `a95a8d8` --> `f1f3b39`
