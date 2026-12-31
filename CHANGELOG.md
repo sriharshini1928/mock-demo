@@ -26,6 +26,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [38e54d0] - 2026-12-31 11:36:24 IST
+
+- **Progression**: `16b4bbc` --> `e4a3e0b` --> `38e54d0`
+- **Old Commit Hash**: `16b4bbc`
+- **New Commit Hash**: `38e54d0`
+- **Timestamp (IST)**: `2026-12-31 11:36:24 IST`
+- **Commit Message**: `feat(utils): add validators, date formatter, status transitions, and unit tests`
+
+### Progression Summary
+Added RequestStatus.resolved and isTerminal helper to ServiceRequest model.
+Implemented AppValidators and DateFormatter covering form checks and relative timestamps.
+Implemented StatusTransition enforcing open->inProgress->resolved/cancelled, role guards, terminal locks, and no self-join.
+Added 7 unit tests in validators_and_transitions_test.dart; flutter analyze (0 issues) and flutter test (8/8 passed).
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [16b4bbc] - 2026-12-31 11:30:34 IST
 
 - **Progression**: `29e9f8b` --> `ebf800e` --> `16b4bbc`
