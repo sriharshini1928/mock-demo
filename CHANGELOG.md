@@ -39,6 +39,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [83ee659] - 2026-12-31 12:54:44 IST
+
+- **Progression**: `94494cc` --> `10bd591` --> `83ee659`
+- **Old Commit Hash**: `94494cc`
+- **New Commit Hash**: `83ee659`
+- **Timestamp (IST)**: `2026-12-31 12:54:44 IST`
+- **Commit Message**: `feat(security): add Firestore/Storage rules, indexes, repo validation, and README`
+
+### Progression Summary
+Added Firestore security rules enforcing auth, immutable roles, no self-join, append-only history/comments, lifecycle transitions, terminal locks, and default deny.
+Added 9 composite indexes in firestore.indexes.json and strict image-only Storage rules in storage.rules.
+Hardened LocalServiceRequestRepository validation on create, update, comments, and reports with matching unit test assertions.
+Updated README.md; verified flutter analyze (0 issues), valid JSON indexes, and flutter test (10/10 passed).
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [94494cc] - 2026-12-31 12:51:13 IST
 
 - **Progression**: `454249d` --> `cb61980` --> `94494cc`
