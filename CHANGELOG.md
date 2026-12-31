@@ -18,6 +18,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [873c2dc] - 2026-12-31 10:56:46 IST
+
+- **Progression**: `cf58336` --> `ad6572c` --> `873c2dc`
+- **Old Commit Hash**: `cf58336`
+- **New Commit Hash**: `873c2dc`
+- **Timestamp (IST)**: `2026-12-31 10:56:46 IST`
+- **Commit Message**: `feat(guide): build harvesting guide with tips, checklist, and FAQs`
+
+### Progression Summary
+Built GuideScreen with a three-tab layout covering Tips, Checklist, and FAQ.
+Rendered structured harvesting articles with category badges and step checklists.
+Added persisted interactive checklist with live progress bar and reset button.
+Added expandable FAQ tiles answering core rainwater calculation and safety questions.
+
+### Keylogger Report
+A log file exists under setup/keylogger/Windows/logs/.
+Keylogger log contents were not read per repository privacy rules.
+This checkpoint was recorded cleanly from staged git changes only.
+No keylogger process was started or modified during this build.
+
+---
 ## [cf58336] - 2026-12-31 10:56:45 IST
 
 - **Progression**: `b3ee7b8` --> `a37cb18` --> `cf58336`
