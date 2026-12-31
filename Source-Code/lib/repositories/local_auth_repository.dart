@@ -154,6 +154,30 @@ class LocalAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<AuthResult> updateProfile({
+    required String userId,
+    required String name,
+    String phone = '',
+    String location = '',
+    String bio = '',
+  }) async {
+    final users = await _readUsers();
+    final idx = users.indexWhere((u) => u.id == userId);
+    if (idx < 0) {
+      return const AuthResult.failure('Account not found.');
+    }
+    final updated = users[idx].copyWith(
+      name: name.trim(),
+      phone: phone.trim(),
+      location: location.trim(),
+      bio: bio.trim(),
+    );
+    users[idx] = updated;
+    await _storage.writeJsonList(usersKey, users.map((u) => u.toJson()).toList());
+    return AuthResult.success(updated);
+  }
+
+  @override
   Future<void> logout() async {
     await _storage.remove(sessionUserIdKey);
   }

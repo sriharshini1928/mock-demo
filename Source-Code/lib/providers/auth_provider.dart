@@ -94,6 +94,36 @@ class AuthProvider extends ChangeNotifier {
     return result.isSuccess;
   }
 
+  Future<bool> updateProfile({
+    required String name,
+    String phone = '',
+    String location = '',
+    String bio = '',
+  }) async {
+    final user = _currentUser;
+    if (user == null) {
+      _errorMessage = 'You must be signed in to update your profile.';
+      notifyListeners();
+      return false;
+    }
+    _setBusy(true);
+    final result = await _repository.updateProfile(
+      userId: user.id,
+      name: name,
+      phone: phone,
+      location: location,
+      bio: bio,
+    );
+    if (result.isSuccess) {
+      _currentUser = result.user;
+      _errorMessage = null;
+    } else {
+      _errorMessage = result.errorMessage;
+    }
+    _setBusy(false);
+    return result.isSuccess;
+  }
+
   Future<void> logout() async {
     await _repository.logout();
     _currentUser = null;

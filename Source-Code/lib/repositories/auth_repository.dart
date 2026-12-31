@@ -31,5 +31,12 @@ abstract interface class AuthRepository {
     required String email,
     required String newPassword,
   });
+  Future<AuthResult> updateProfile({
+    required String userId,
+    required String name,
+    String phone = '',
+    String location = '',
+    String bio = '',
+  });
   Future<void> logout();
 }
